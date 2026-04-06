@@ -1,0 +1,174 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: users/delete.user.test.ts >> Users API - Delete User @regression >> should fail when deleting with empty ID
+- Location: tests/users/delete.user.test.ts:52:7
+
+# Error details
+
+```
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 400
+Received: 405
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from '@playwright/test';
+  2   | import { UsersAPI } from '../../src/api/users.api';
+  3   | import { UserFactory } from '../../src/factories/user.factory';
+  4   | 
+  5   | test.describe('Users API - Delete User @regression', () => {
+  6   |   let usersAPI: UsersAPI;
+  7   | 
+  8   |   test.beforeEach(async ({ request }) => {
+  9   |     usersAPI = new UsersAPI(request, process.env.BASE_URL || 'https://serverest.dev');
+  10  |   });
+  11  | 
+  12  |   test('should delete existing user @smoke', async () => {
+  13  |     // Create user
+  14  |     const userData = UserFactory.createValidUser();
+  15  |     const createResponse = await usersAPI.create(userData);
+  16  |     const userId = createResponse.data._id;
+  17  | 
+  18  |     // Delete user
+  19  |     const deleteResponse = await usersAPI.delete(userId);
+  20  | 
+  21  |     expect(deleteResponse.status).toBe(200);
+  22  |     expect(deleteResponse.data).toHaveProperty('message', 'Registro excluído com sucesso');
+  23  | 
+  24  |     // Verify user no longer exists
+  25  |     const getResponse = await usersAPI.getById(userId);
+  26  |     expect(getResponse.status).toBe(400);
+  27  |   });
+  28  | 
+  29  |   test('should return success when deleting same user twice (idempotency)', async () => {
+  30  |     // Create user
+  31  |     const userData = UserFactory.createValidUser();
+  32  |     const createResponse = await usersAPI.create(userData);
+  33  |     const userId = createResponse.data._id;
+  34  | 
+  35  |     // First delete
+  36  |     const deleteResponse1 = await usersAPI.delete(userId);
+  37  |     expect(deleteResponse1.status).toBe(200);
+  38  | 
+  39  |     // Second delete (idempotent - should return success)
+  40  |     const deleteResponse2 = await usersAPI.delete(userId);
+  41  |     expect(deleteResponse2.status).toBe(200);
+  42  |   });
+  43  | 
+  44  |   test('should fail when deleting non-existent user', async () => {
+  45  |     const nonExistentId = 'nonexistentid123456';
+  46  | 
+  47  |     const response = await usersAPI.delete(nonExistentId);
+  48  | 
+  49  |     expect(response.status).toBe(400);
+  50  |   });
+  51  | 
+  52  |   test('should fail when deleting with empty ID', async () => {
+  53  |     const response = await usersAPI.delete('');
+  54  | 
+> 55  |     expect(response.status).toBe(400);
+      |                             ^ Error: expect(received).toBe(expected) // Object.is equality
+  56  |   });
+  57  | 
+  58  |   test('should allow creating new user after deletion', async () => {
+  59  |     // Create user
+  60  |     const userData = UserFactory.createValidUser({
+  61  |       email: `recycle_${Date.now()}@test.com`,
+  62  |     });
+  63  |     const createResponse = await usersAPI.create(userData);
+  64  |     const userId = createResponse.data._id;
+  65  | 
+  66  |     // Delete user
+  67  |     await usersAPI.delete(userId);
+  68  | 
+  69  |     // Create new user with same email (should work if email is recycled)
+  70  |     const newUserData = UserFactory.copyUser(userData, {
+  71  |       nome: 'Recycled User',
+  72  |     });
+  73  | 
+  74  |     const newCreateResponse = await usersAPI.create(newUserData);
+  75  | 
+  76  |     // Some APIs allow email reuse, some don't
+  77  |     // Check what Serverest does
+  78  |     if (newCreateResponse.status === 201) {
+  79  |       expect(newCreateResponse.data).toHaveProperty('_id');
+  80  |       // Cleanup
+  81  |       await usersAPI.delete(newCreateResponse.data._id);
+  82  |     }
+  83  |   });
+  84  | 
+  85  |   test('should delete user created with admin flag', async () => {
+  86  |     // Create admin user
+  87  |     const userData = UserFactory.createAdminUser();
+  88  |     const createResponse = await usersAPI.create(userData);
+  89  |     const userId = createResponse.data._id;
+  90  | 
+  91  |     // Delete admin user
+  92  |     const deleteResponse = await usersAPI.delete(userId);
+  93  | 
+  94  |     expect(deleteResponse.status).toBe(200);
+  95  | 
+  96  |     // Verify user no longer exists
+  97  |     const getResponse = await usersAPI.getById(userId);
+  98  |     expect(getResponse.status).toBe(400);
+  99  |   });
+  100 | 
+  101 |   test('should not affect other users when deleting', async () => {
+  102 |     // Create two users
+  103 |     const user1Data = UserFactory.createValidUser();
+  104 |     const user2Data = UserFactory.createValidUser();
+  105 | 
+  106 |     const create1 = await usersAPI.create(user1Data);
+  107 |     const create2 = await usersAPI.create(user2Data);
+  108 | 
+  109 |     const userId1 = create1.data._id;
+  110 |     const userId2 = create2.data._id;
+  111 | 
+  112 |     try {
+  113 |       // Delete user 1
+  114 |       await usersAPI.delete(userId1);
+  115 | 
+  116 |       // User 2 should still exist
+  117 |       const getUser2 = await usersAPI.getById(userId2);
+  118 |       expect(getUser2.status).toBe(200);
+  119 |       expect(getUser2.data._id).toBe(userId2);
+  120 |     } finally {
+  121 |       // Cleanup
+  122 |       try {
+  123 |         await usersAPI.delete(userId2);
+  124 |       } catch {
+  125 |         // Ignore
+  126 |       }
+  127 |     }
+  128 |   });
+  129 | 
+  130 |   test('should delete user and verify list count decreases', async () => {
+  131 |     // Create user
+  132 |     const userData = UserFactory.createValidUser();
+  133 |     const createResponse = await usersAPI.create(userData);
+  134 |     const userId = createResponse.data._id;
+  135 | 
+  136 |     // Get initial count
+  137 |     const listBefore = await usersAPI.list();
+  138 |     const countBefore = listBefore.data.quantidade;
+  139 | 
+  140 |     // Delete user
+  141 |     await usersAPI.delete(userId);
+  142 | 
+  143 |     // Get new count
+  144 |     const listAfter = await usersAPI.list();
+  145 |     const countAfter = listAfter.data.quantidade;
+  146 | 
+  147 |     expect(countAfter).toBe(countBefore - 1);
+  148 |   });
+  149 | });
+```

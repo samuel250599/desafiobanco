@@ -1,0 +1,12 @@
+{"timestamp":"2026-04-06T19:49:27.892Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":344}}
+{"timestamp":"2026-04-06T19:49:28.121Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":227}}
+{"timestamp":"2026-04-06T19:49:28.208Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":309}}
+{"timestamp":"2026-04-06T19:49:28.242Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":341}}
+{"timestamp":"2026-04-06T19:49:28.243Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":347}}
+{"timestamp":"2026-04-06T19:49:28.243Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":342}}
+{"timestamp":"2026-04-06T19:49:28.245Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":342}}
+{"timestamp":"2026-04-06T19:49:28.250Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":355}}
+{"timestamp":"2026-04-06T19:49:28.255Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":352}}
+{"timestamp":"2026-04-06T19:49:28.260Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":363}}
+{"timestamp":"2026-04-06T19:49:28.298Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":397}}
+{"timestamp":"2026-04-06T19:49:28.499Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/iIrarehLZBkoo9Ca","data":{"status":200,"duration":181}}

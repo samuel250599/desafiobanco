@@ -1,0 +1,2 @@
+{"timestamp":"2026-04-06T19:49:37.867Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":178}}
+{"timestamp":"2026-04-06T19:49:38.052Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/izVmM1ap8my4lcyf","data":{"status":200,"duration":183}}

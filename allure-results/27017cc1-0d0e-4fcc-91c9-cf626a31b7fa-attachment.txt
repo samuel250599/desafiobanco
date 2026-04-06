@@ -1,0 +1,1 @@
+{"timestamp":"2026-04-06T19:49:37.789Z","level":"warn","context":"HttpClient","message":"Request failed: /usuarios","data":{"status":400,"duration":190,"data":{"administrador":"administrador é obrigatório"}}}

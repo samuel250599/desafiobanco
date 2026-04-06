@@ -1,0 +1,5 @@
+{"timestamp":"2026-04-06T19:49:39.053Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":161}}
+{"timestamp":"2026-04-06T19:49:39.212Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":158}}
+{"timestamp":"2026-04-06T19:49:39.388Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/CNVkC8dqsUjrW3kJ","data":{"status":200,"duration":167}}
+{"timestamp":"2026-04-06T19:49:39.550Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/CNVkC8dqsUjrW3kJ","data":{"status":200,"duration":160}}
+{"timestamp":"2026-04-06T19:49:39.715Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/MXSs9pjldniVgTkT","data":{"status":200,"duration":163}}

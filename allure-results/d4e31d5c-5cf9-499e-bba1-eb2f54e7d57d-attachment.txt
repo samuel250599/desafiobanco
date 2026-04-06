@@ -1,0 +1,4 @@
+Throughput test:
+      - Total requests: 30
+      - Total duration: 7048ms
+      - Requests/second: 4.26

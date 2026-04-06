@@ -1,0 +1,14 @@
+{"timestamp":"2026-04-06T19:49:27.866Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":176}}
+{"timestamp":"2026-04-06T19:49:27.868Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":176}}
+{"timestamp":"2026-04-06T19:49:27.872Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":179}}
+{"timestamp":"2026-04-06T19:49:28.060Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/RxDMPN3ihA6MuKfG","data":{"status":200,"duration":187}}
+{"timestamp":"2026-04-06T19:49:28.060Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/5joa7qb03m5wJU7N","data":{"status":200,"duration":186}}
+{"timestamp":"2026-04-06T19:49:28.063Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/5joa7qb03m5wJU7N","data":{"status":200,"duration":190}}
+{"timestamp":"2026-04-06T19:49:28.070Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/9dM7e46cSNOD0g6q","data":{"status":200,"duration":197}}
+{"timestamp":"2026-04-06T19:49:28.110Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/RxDMPN3ihA6MuKfG","data":{"status":200,"duration":235}}
+{"timestamp":"2026-04-06T19:49:28.240Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/9dM7e46cSNOD0g6q","data":{"status":200,"duration":363}}
+{"timestamp":"2026-04-06T19:49:28.241Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":363}}
+{"timestamp":"2026-04-06T19:49:28.426Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/v2XDhyFn7JT3BtDw","data":{"status":200,"duration":184}}
+{"timestamp":"2026-04-06T19:49:28.606Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/5joa7qb03m5wJU7N","data":{"status":200,"duration":180}}
+{"timestamp":"2026-04-06T19:49:28.789Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/RxDMPN3ihA6MuKfG","data":{"status":200,"duration":182}}
+{"timestamp":"2026-04-06T19:49:28.961Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/9dM7e46cSNOD0g6q","data":{"status":200,"duration":172}}

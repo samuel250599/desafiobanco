@@ -1,0 +1,170 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: concurrency/concurrent.test.ts >> Concurrency Tests @concurrency >> should handle concurrent list operations
+- Location: tests/concurrency/concurrent.test.ts:206:7
+
+# Error details
+
+```
+Error: expect(received).toBeLessThanOrEqual(expected)
+
+Expected: <= 2
+Received:    8
+```
+
+# Test source
+
+```ts
+  133 | 
+  134 |   test('should handle mixed concurrent operations', async ({ request }) => {
+  135 |     const usersAPI = new UsersAPI(request, process.env.BASE_URL || 'https://serverest.dev');
+  136 | 
+  137 |     // Create initial users
+  138 |     const users = UserFactory.createMultipleUsers(3);
+  139 |     const createPromises = users.map((u) => usersAPI.create(u));
+  140 |     const createResults = await Promise.all(createPromises);
+  141 |     const userIds = createResults.map((r) => r.data._id);
+  142 | 
+  143 |     try {
+  144 |       // Mix of operations: read, update (with full payload), create
+  145 |       const operations = [
+  146 |         ...userIds.map((id) => usersAPI.getById(id)),
+  147 |         ...userIds.map((id, idx) => usersAPI.update(id, { nome: 'Updated Concurrent', email: users[idx].email, password: users[idx].password, administrador: users[idx].administrador })),
+  148 |         usersAPI.create(UserFactory.createValidUser()),
+  149 |       ];
+  150 | 
+  151 |       const results = await Promise.all(operations);
+  152 | 
+  153 |       // Most operations should succeed (reads always, some updates/creates may fail)
+  154 |       const successCount = results.filter((r) => r.status >= 200 && r.status < 300).length;
+  155 | 
+  156 |       expect(successCount).toBeGreaterThanOrEqual(operations.length - 3);
+  157 | 
+  158 |       // Cleanup the newly created user
+  159 |       const createResult = results[results.length - 1];
+  160 |       if (createResult.data && createResult.data._id) {
+  161 |         await usersAPI.delete(createResult.data._id);
+  162 |       }
+  163 |     } finally {
+  164 |       // Cleanup
+  165 |       for (const userId of userIds) {
+  166 |         try {
+  167 |           await usersAPI.delete(userId);
+  168 |         } catch {
+  169 |           // Ignore
+  170 |         }
+  171 |       }
+  172 |     }
+  173 |   });
+  174 | 
+  175 |   test('should prevent race condition with duplicate emails', async ({ request }) => {
+  176 |     const usersAPI = new UsersAPI(request, process.env.BASE_URL || 'https://serverest.dev');
+  177 |     const sharedEmail = `shared_${Date.now()}@test.com`;
+  178 | 
+  179 |     // Attempt to create two users with the same email concurrently
+  180 |     const userData1 = UserFactory.createValidUser({ email: sharedEmail });
+  181 |     const userData2 = UserFactory.createValidUser({ email: sharedEmail });
+  182 | 
+  183 |     const [result1, result2] = await Promise.all([
+  184 |       usersAPI.create(userData1),
+  185 |       usersAPI.create(userData2),
+  186 |     ]);
+  187 | 
+  188 |     // One should succeed, one should fail (duplicate email)
+  189 |     const statuses = [result1.status, result2.status];
+  190 | 
+  191 |     // Cleanup if any succeeded
+  192 |     for (const result of [result1, result2]) {
+  193 |       if (result.status === 201 && result.data._id) {
+  194 |         try {
+  195 |           await usersAPI.delete(result.data._id);
+  196 |         } catch {
+  197 |           // Ignore
+  198 |         }
+  199 |       }
+  200 |     }
+  201 | 
+  202 |     // At least one should fail with duplicate email error
+  203 |     expect(statuses.some((s) => s === 400)).toBe(true);
+  204 |   });
+  205 | 
+  206 |   test('should handle concurrent list operations', async ({ request }) => {
+  207 |     const usersAPI = new UsersAPI(request, process.env.BASE_URL || 'https://serverest.dev');
+  208 | 
+  209 |     // Create some users
+  210 |     const users = UserFactory.createMultipleUsers(3);
+  211 |     const createPromises = users.map((u) => usersAPI.create(u));
+  212 |     const createResults = await Promise.all(createPromises);
+  213 |     const userIds = createResults.map((r) => r.data._id);
+  214 | 
+  215 |     try {
+  216 |       // Concurrent list operations
+  217 |       const listCount = 5;
+  218 |       const promises = Array.from({ length: listCount }, () => usersAPI.list());
+  219 | 
+  220 |       const results = await Promise.all(promises);
+  221 | 
+  222 |       // All should succeed
+  223 |       const successCount = results.filter((r) => r.status === 200).length;
+  224 | 
+  225 |       expect(successCount).toBe(listCount);
+  226 | 
+  227 |       // All should return the same quantidade (or very close)
+  228 |       const quantities = results.map((r) => r.data.quantidade);
+  229 |       const minQty = Math.min(...quantities);
+  230 |       const maxQty = Math.max(...quantities);
+  231 | 
+  232 |       // Should be within 2 of each other (accounting for potential concurrent modifications)
+> 233 |       expect(maxQty - minQty).toBeLessThanOrEqual(2);
+      |                               ^ Error: expect(received).toBeLessThanOrEqual(expected)
+  234 |     } finally {
+  235 |       for (const userId of userIds) {
+  236 |         try {
+  237 |           await usersAPI.delete(userId);
+  238 |         } catch {
+  239 |           // Ignore
+  240 |         }
+  241 |       }
+  242 |     }
+  243 |   });
+  244 | 
+  245 |   test('should handle stress test with many concurrent requests', async ({ request }) => {
+  246 |     const usersAPI = new UsersAPI(request, process.env.BASE_URL || 'https://serverest.dev');
+  247 |     const requestCount = 20;
+  248 | 
+  249 |     // Mix of read operations (less destructive)
+  250 |     const promises = Array.from({ length: requestCount }, (_, i) => {
+  251 |       if (i % 3 === 0) {
+  252 |         return usersAPI.list();
+  253 |       } else {
+  254 |         return usersAPI.create(UserFactory.createValidUser()).then((r) => {
+  255 |           // Store for cleanup
+  256 |           return r;
+  257 |         });
+  258 |       }
+  259 |     });
+  260 | 
+  261 |     const results = await Promise.all(promises);
+  262 | 
+  263 |     // Cleanup created users
+  264 |     for (const result of results) {
+  265 |       if ('_id' in result.data && result.status === 201) {
+  266 |         try {
+  267 |           await usersAPI.delete(result.data._id);
+  268 |         } catch {
+  269 |           // Ignore
+  270 |         }
+  271 |       }
+  272 |     }
+  273 | 
+  274 |     // All requests should complete without hanging
+  275 |     expect(results.length).toBe(requestCount);
+  276 |   });
+  277 | });
+```

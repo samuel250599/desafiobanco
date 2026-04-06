@@ -1,0 +1,1 @@
+{"timestamp":"2026-04-06T19:49:38.160Z","level":"warn","context":"HttpClient","message":"Request failed: /usuarios/","data":{"status":405,"duration":166,"data":{"message":"Não é possível realizar DELETE em /usuarios/. Acesse https://serverest.dev para ver as rotas disponíveis e como utilizá-las."}}}

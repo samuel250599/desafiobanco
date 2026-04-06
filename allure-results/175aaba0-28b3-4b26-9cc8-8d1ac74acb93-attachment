@@ -1,0 +1,134 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: users/get.user.test.ts >> Users API - Get User @regression >> should return 400 for invalid ID format
+- Location: tests/users/get.user.test.ts:49:7
+
+# Error details
+
+```
+Error: expect(received).toBe(expected) // Object.is equality
+
+Expected: 400
+Received: 200
+```
+
+# Test source
+
+```ts
+  1   | import { test, expect } from '@playwright/test';
+  2   | import { UsersAPI } from '../../src/api/users.api';
+  3   | import { UserFactory } from '../../src/factories/user.factory';
+  4   | 
+  5   | test.describe('Users API - Get User @regression', () => {
+  6   |   let usersAPI: UsersAPI;
+  7   |   let testUserId: string;
+  8   | 
+  9   |   test.beforeEach(async ({ request }) => {
+  10  |     usersAPI = new UsersAPI(request, process.env.BASE_URL || 'https://serverest.dev');
+  11  | 
+  12  |     // Create a user for testing
+  13  |     const userData = UserFactory.createValidUser();
+  14  |     const createResponse = await usersAPI.create(userData);
+  15  |     testUserId = createResponse.data._id;
+  16  |   });
+  17  | 
+  18  |   test.afterEach(async () => {
+  19  |     // Cleanup
+  20  |     if (testUserId) {
+  21  |       try {
+  22  |         await usersAPI.delete(testUserId);
+  23  |       } catch {
+  24  |         // Ignore cleanup errors
+  25  |       }
+  26  |     }
+  27  |   });
+  28  | 
+  29  |   test('should get user by valid ID @smoke', async () => {
+  30  |     const response = await usersAPI.getById(testUserId);
+  31  | 
+  32  |     expect(response.status).toBe(200);
+  33  |     expect(response.data).toHaveProperty('_id', testUserId);
+  34  |     expect(response.data).toHaveProperty('nome');
+  35  |     expect(response.data).toHaveProperty('email');
+  36  |     expect(response.data).toHaveProperty('password');
+  37  |     expect(response.data).toHaveProperty('administrador');
+  38  |   });
+  39  | 
+  40  |   test('should return 400 for non-existent user ID', async () => {
+  41  |     const nonExistentId = 'nonexistentid123';
+  42  | 
+  43  |     const response = await usersAPI.getById(nonExistentId);
+  44  | 
+  45  |     expect(response.status).toBe(400);
+  46  |     expect(response.data).toHaveProperty('message');
+  47  |   });
+  48  | 
+  49  |   test('should return 400 for invalid ID format', async () => {
+  50  |     const invalidId = '';
+  51  | 
+  52  |     const response = await usersAPI.getById(invalidId);
+  53  | 
+> 54  |     expect(response.status).toBe(400);
+      |                             ^ Error: expect(received).toBe(expected) // Object.is equality
+  55  |   });
+  56  | 
+  57  |   test('should return user with correct administrador value', async () => {
+  58  |     // Create admin user
+  59  |     const adminData = UserFactory.createAdminUser();
+  60  |     const adminResponse = await usersAPI.create(adminData);
+  61  |     const adminId = adminResponse.data._id;
+  62  | 
+  63  |     try {
+  64  |       const response = await usersAPI.getById(adminId);
+  65  | 
+  66  |       expect(response.status).toBe(200);
+  67  |       expect(response.data.administrador).toBe('true');
+  68  |     } finally {
+  69  |       await usersAPI.delete(adminId);
+  70  |     }
+  71  |   });
+  72  | 
+  73  |   test('should return complete user object', async () => {
+  74  |     const response = await usersAPI.getById(testUserId);
+  75  | 
+  76  |     expect(response.status).toBe(200);
+  77  | 
+  78  |     const user = response.data;
+  79  |     expect(user).toHaveProperty('_id');
+  80  |     expect(user).toHaveProperty('nome');
+  81  |     expect(user).toHaveProperty('email');
+  82  |     expect(user).toHaveProperty('password');
+  83  |     expect(user).toHaveProperty('administrador');
+  84  | 
+  85  |     // Verify types
+  86  |     expect(typeof user._id).toBe('string');
+  87  |     expect(typeof user.nome).toBe('string');
+  88  |     expect(typeof user.email).toBe('string');
+  89  |     expect(typeof user.password).toBe('string');
+  90  |     expect(typeof user.administrador).toBe('string');
+  91  |   });
+  92  | 
+  93  |   test('should return user matching created data', async () => {
+  94  |     const userData = UserFactory.createValidUser();
+  95  |     const createResponse = await usersAPI.create(userData);
+  96  |     const userId = createResponse.data._id;
+  97  | 
+  98  |     try {
+  99  |       const response = await usersAPI.getById(userId);
+  100 | 
+  101 |       expect(response.status).toBe(200);
+  102 |       expect(response.data.nome).toBe(userData.nome);
+  103 |       expect(response.data.email).toBe(userData.email);
+  104 |       expect(response.data.administrador).toBe(userData.administrador);
+  105 |     } finally {
+  106 |       await usersAPI.delete(userId);
+  107 |     }
+  108 |   });
+  109 | });
+```

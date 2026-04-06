@@ -1,0 +1,11 @@
+{"timestamp":"2026-04-06T19:49:28.999Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":170}}
+{"timestamp":"2026-04-06T19:49:29.009Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":180}}
+{"timestamp":"2026-04-06T19:49:29.014Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":201,"duration":185}}
+{"timestamp":"2026-04-06T19:49:29.219Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":200,"duration":202}}
+{"timestamp":"2026-04-06T19:49:29.224Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":200,"duration":208}}
+{"timestamp":"2026-04-06T19:49:29.231Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":200,"duration":214}}
+{"timestamp":"2026-04-06T19:49:29.409Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":200,"duration":392}}
+{"timestamp":"2026-04-06T19:49:29.410Z","level":"info","context":"HttpClient","message":"Request success: /usuarios","data":{"status":200,"duration":392}}
+{"timestamp":"2026-04-06T19:49:29.584Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/jAdOj2gIMb7l2cVf","data":{"status":200,"duration":171}}
+{"timestamp":"2026-04-06T19:49:29.757Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/aU6Ic0bJoelncsFj","data":{"status":200,"duration":171}}
+{"timestamp":"2026-04-06T19:49:29.932Z","level":"info","context":"HttpClient","message":"Request success: /usuarios/K2Se8rtGBtzvs31i","data":{"status":200,"duration":173}}

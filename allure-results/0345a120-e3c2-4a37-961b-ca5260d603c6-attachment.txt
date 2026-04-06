@@ -1,0 +1,5 @@
+Response time stats:
+      - Average: 276.00ms
+      - Min: 158ms
+      - Max: 799ms
+      - Requests: 20

@@ -1,0 +1,4 @@
+Rate limit test results:
+      - Total requests: 110
+      - Successful: 110
+      - Rate limited (429): 0

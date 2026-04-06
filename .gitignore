@@ -12,10 +12,12 @@ build/
 
 # Test results
 test-results/
-allure-results/
 allure-report/
 playwright-report/
 playwright/.cache/
+
+# Keep allure-results for reporting
+# allure-results/
 
 # Logs
 logs/
